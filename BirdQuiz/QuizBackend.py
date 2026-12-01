@@ -10,6 +10,7 @@ from webdriver_manager.core.driver_cache import DriverCacheManager
 from random import sample, randint
 from threading import Thread, Event
 import os, datetime
+import time
 
 # TODO: probabilistic sampling of species
 # TODO: change species name navigation to use URL search
@@ -59,6 +60,7 @@ class QuizBackend():
             # self.browser = webdriver.Chrome(service=service, options=chrome_options)
             self.browser.minimize_window()
             self.browser.get('https://media.ebird.org/catalog?view=grid&mediaType=photo')
+            time.sleep(5)
             self.search_box = self.browser.find_element(by=By.ID, value="taxonFinder")
 
     def get_headless_options(self):
@@ -155,6 +157,7 @@ class QuizBackend():
         suggestion0 = self.browser.find_element(by=By.ID, value="Suggest-suggestion-0")
         suggestion0.click()
         # Hit load more, then wait for the images to load
+        time.sleep(8)
         while len(self.browser.find_elements(by=By.CSS_SELECTOR, value='[class="Button u-margin-none"]')) == 0:
             pass
         more_button = self.browser.find_element(by=By.CSS_SELECTOR, value='[class="Button u-margin-none"]')

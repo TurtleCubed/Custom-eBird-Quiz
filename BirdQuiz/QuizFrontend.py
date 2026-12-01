@@ -1,6 +1,6 @@
 from tkinter import *
 from PIL import ImageTk, Image
-from QuizBackendNoWeb import QuizBackendNoWeb as QuizBackend
+from QuizBackend import QuizBackend as QuizBackend
 from species_validation import Validate
 from ttkwidgets.autocomplete import AutocompleteEntryListbox
 from pathlib import Path
